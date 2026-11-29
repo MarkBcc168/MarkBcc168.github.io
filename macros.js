@@ -131,8 +131,29 @@ class Accordion {
   }
 }
 
-function setup_content() {
-//create hash link
+function paint() {
+  return new Promise(resolve => {
+    requestAnimationFrame(() => {
+      requestAnimationFrame(resolve);
+    });
+  });
+}
+
+async function load_menu(){
+    //create header
+  const response = await fetch("./menu.html");
+
+  if (!response.ok) {
+    throw new Error(`Failed to load research.yaml: ${response.status}`);
+  }
+  const menu_code = await response.text();
+  document.getElementById("menu-placeholder").innerHTML = menu_code;
+}
+
+async function setup_content() {
+
+
+//create hash links
     let headerElements = document.querySelectorAll("h1, h2, h3, h4, h5, h6, div.paper-title");
     for(let elem of headerElements){
         if(elem.id == "no-hash"){
@@ -141,13 +162,6 @@ function setup_content() {
         text = elem.innerHTML;
         tag = get_hash_link_tag(text);
         elem.innerHTML = `<a id="${tag}"></a>${text}<a href="#${tag}" class="hash-link"><i class="fa fa-link"></i></a>`;
-    }
-
-    //setup abstract
-    let abstractElements = document.querySelectorAll("p#abstract");
-    for(let elem of abstractElements){
-        text = elem.innerHTML;
-        elem.innerHTML = "<b>Abstract</b><br>" + text;
     }
 
     //setup accordian animation

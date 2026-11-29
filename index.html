@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <link rel="stylesheet" href="/styles.css">
     <script src="/macros.js"></script>
+    <script>document.addEventListener('DOMContentLoaded', load_menu);</script>
     <script>document.addEventListener('DOMContentLoaded', setup_content);</script>
     <script id="MathJax-script" async="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
   </head>
@@ -16,21 +17,7 @@
   <body>
     <div class="box">
     
-    <div class="header">
-        <h1 id="no-hash">Pitchayut Saengrungkongka</h1>
-    </div>
-    <div class="menu">
-        <a href="/index.html">Home</a>
-        <a href="/research.html">Research</a>
-        <div class="dropdown">
-          <button class="dropbtn">Problems</button>
-          <div class="dropdown-content">
-            <a href="/olympiad.html">Olympiad</a>
-            <a href="/hmmt.html">HMMT</a>
-          </div>
-        </div>
-        <a href="/notes.html">Notes</a>
-    </div>
+    <div id="menu-placeholder"></div>
 
     
       <div class="content">
@@ -38,7 +25,7 @@
         <div class="homepage-box">
           <div class="homepage-bio">
             I'm Pitchayut (Mark) Saengrungkongka. 
-            I will be a Mathematics Ph.D. student at Harvard University starting in Fall 2026.
+            I am a Mathematics Ph.D. student at Harvard University since Fall 2026.
             I received undergraduate degree from MIT in 2026.
             <br><br>
             I'm interested in pursuing math research in Number Theory and/or Combinatorics.

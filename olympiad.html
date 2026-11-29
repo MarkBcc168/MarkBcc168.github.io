@@ -8,12 +8,17 @@
     <link rel='stylesheet' href='https://fonts.googleapis.com/css?family=Noto Sans'>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <link rel="stylesheet" href="/styles.css">
-    <script id="MathJax-script" async="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+      window.MathJax = {startup: { typeset: false }};
+    </script>
+    <script id="MathJax-script" defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script src="/macros.js"></script>
     <script type="module">
     import { load } from "https://cdn.jsdelivr.net/npm/js-yaml@5.4.3/+esm";
     
     async function load_problems(){
+        load_menu();
+        await paint();
         const response = await fetch("./inputs/olympiad.yaml");
         if (!response.ok) {
           throw new Error(`Failed to load research.yaml: ${response.status}`);
@@ -100,7 +105,17 @@
           });
         });
         setup_content();
-        await MathJax.typesetPromise();
+        await MathJax.startup.promise;
+
+        const problems_divs = [...document.querySelectorAll("#problems > .problem")];
+        
+        for (let i = 0; i < problems_divs.length; i += 5) {
+          await MathJax.typesetPromise(problems_divs.slice(i, i + 5));
+          await paint();
+        }
+        await MathJax.typesetPromise([
+          document.querySelector(".footer")
+        ]);
     }
     async function tags_toggle(){
       const all_problems = document.querySelectorAll(".problem");
@@ -193,21 +208,7 @@
   <body>
     <div class="box">
 
-    <div class="header">
-        <h1 id="no-hash">Pitchayut Saengrungkongka</h1>
-    </div>
-    <div class="menu">
-        <a href="/index.html">Home</a>
-        <a href="/research.html">Research</a>
-        <div class="dropdown">
-          <button class="dropbtn">Problems</button>
-          <div class="dropdown-content">
-            <a href="/olympiad.html">Olympiad</a>
-            <a href="/hmmt.html">HMMT</a>
-          </div>
-        </div>
-        <a href="/notes.html">Notes</a>
-    </div>
+    <div id="menu-placeholder"></div>
 
 
       <div class="content">
