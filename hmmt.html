@@ -28,10 +28,13 @@
 
         const problems_div = document.getElementById("problems");
         const all_years = [];
+        const diff_to_text = {1: "★", 2: "★★", 3: "★★★", 4: "★★★★", 5: "★★★★★"};
+
 
         for(let i=0; i<problems.length; i+=1){
           const problem = problems[i];
           const problem_div = document.createElement("div");
+          
           problem_div.dataset.tournament = problem.tournament;
           problem_div.dataset.round = 
             ((problem.round==="Team") ? problem.tournament.substring(0,3) + " " :  "") 
@@ -39,6 +42,7 @@
           problem_div.dataset.year = problem.year;
           problem_div.dataset.starred = problem.starred ?? "false";
           problem_div.dataset.subject = problem.subject;
+          problem_div.dataset.diff = problem.difficulty;
 
           if(!all_years.includes(problem.year)){
             all_years.push(problem.year);
@@ -48,8 +52,16 @@
           let problem_num = problem.problem_number;
 
           //title
-          problem_div.innerHTML += `<h3 ${(problem.starred) ? "class='starred'" : ""}>
-            ${problem.tournament} ${problem.year} ${problem.round??""} P${problem_num}</h3>`;
+          const header_div = document.createElement("div");
+          header_div.classList.add("problem-header");
+          header_div.innerHTML += `<div 
+          ${(problem.starred) ? "class='starred problem-title'" : "class='problem-title'"}>
+            ${problem.tournament} ${problem.year} ${problem.round??""} P${problem_num}</div>`;
+          header_div.innerHTML += `<div class="problem-subject">
+            <small>Subject:</small> <b>${problem.subject}</b></div>`
+          header_div.innerHTML += `<div class="problem-difficulty">
+            <small>Difficulty:</small> <b>${diff_to_text[problem.difficulty]}</b></div>`
+          problem_div.append(header_div);
           //coauthors
           const coauthors = problem.coauthors ?? [];
           if(coauthors.length > 0){
@@ -158,6 +170,24 @@
         }
       }
 
+      //difficulty
+      const tagged_diffs = [];
+      const diff_tags_div = document.getElementById("diff-tags");
+      for(const diff_button of diff_tags_div.getElementsByClassName("tag-toggle")){
+        if(diff_button.getAttribute("aria-pressed") === "true"){
+          tagged_diffs.push(diff_button.dataset.diff);
+        }
+      }
+      if(tagged_diffs.length > 0){
+        for(const problem of all_problems){
+          if(!tagged_diffs.includes(problem.dataset.diff)){
+            problem.style.display = "none";
+          }
+        }
+      }
+
+
+      //tournament
       const tagged_tournaments = [];
       const tournament_tags_div = document.getElementById("tournament-tags");
       for(const tournament_button of tournament_tags_div.getElementsByClassName("tag-toggle")){
@@ -172,7 +202,7 @@
           }
         }
       }
-
+      //round
       const tagged_rounds = [];
       const round_tags_div = document.getElementById("round-tags");
       for(const round_button of round_tags_div.getElementsByClassName("tag-toggle")){
@@ -187,7 +217,7 @@
           }
         }
       }
-
+      //starred
       const starred_yes_button =  document.getElementById("starred-yes");
       const starred_no_button =  document.getElementById("starred-no");
       const starred_yes_pressed = starred_yes_button.getAttribute("aria-pressed") === "true";
@@ -228,13 +258,20 @@
 
         <p>Here is a compilation of all of my problems appeared in HMMT. Problems marked with ★ are my favorites.</p>
         
-        <p><b>Filter by:</b> 
+        <br><b>Filter by:</b> 
         <div class="tags-category", id="subject-tags">Subject: 
           <button class="tag-toggle" aria-pressed="false">Algebra</button>
           <button class="tag-toggle" aria-pressed="false">Combinatorics</button>
           <button class="tag-toggle" aria-pressed="false">Geometry</button>
           <button class="tag-toggle" aria-pressed="false">Number Theory</button>
           <button class="tag-toggle" aria-pressed="false">Estimation</button>
+        </div>
+        <div class="tags-category",  id="diff-tags">Difficulty: 
+        <button class="tag-toggle" aria-pressed="false" data-diff="1">★</button>
+        <button class="tag-toggle" aria-pressed="false" data-diff="2">★★</button>
+        <button class="tag-toggle" aria-pressed="false" data-diff="3">★★★</button>
+        <button class="tag-toggle" aria-pressed="false" data-diff="4">★★★★</button>
+        <button class="tag-toggle" aria-pressed="false" data-diff="5">★★★★★</button>
         </div>
         <div class="tags-category", id="tournament-tags">Tournament: 
           <button class="tag-toggle" aria-pressed="false">November</button>

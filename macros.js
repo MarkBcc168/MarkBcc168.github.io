@@ -151,32 +151,9 @@ async function load_menu(){
 }
 
 async function setup_content() {
-
-
-//create hash links
-    let headerElements = document.querySelectorAll("h1, h2, h3, h4, h5, h6, div.paper-title");
-    for(let elem of headerElements){
-        if(elem.id == "no-hash"){
-            continue;
-        }
-        text = elem.innerHTML;
-        tag = get_hash_link_tag(text);
-        elem.innerHTML = `<a id="${tag}"></a>${text}<a href="#${tag}" class="hash-link"><i class="fa fa-link"></i></a>`;
-    }
-
     //setup accordian animation
     document.querySelectorAll('details').forEach((el) => {
         new Accordion(el);
-    });
-    //setup scrolling animation
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-
-        document.querySelector(this.getAttribute('href')).scrollIntoView({
-            behavior: 'smooth'
-        });
-      });
     });
 }
 

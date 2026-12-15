@@ -241,7 +241,32 @@ div.paper-link{
 div.tags-category{
     margin-top: 0.2em;
 }
-
+div.problem-header{
+    display: flex;
+    padding: 6px 0;
+}
+div #problems{
+    padding: 6px 0;
+}
+div.problem-header + p{
+    margin: 0 0 0.5em 0;
+}
+div.problem-title{
+    font-size: 1.17em;
+    font-family: Noto Sans;
+    font-weight: 700;
+    flex-grow: 1;
+}
+div.problem-subject{
+    width: fit-content; 
+    align-content:center;
+    padding: 0 4px;
+}
+div.problem-difficulty{
+    width: fit-content; 
+    align-content:center;
+    padding: 0 4px;
+}
 div.problem-box {
     background-color: #ffffff;
     border: 2px solid #a00000;

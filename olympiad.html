@@ -52,8 +52,17 @@
             problem_num = "P" + problem_num;
           }
           //tltle
-          problem_div.innerHTML += `<h3 ${(problem.starred) ? "class='starred'" : ""}>
-            ${problem.contest} ${problem.year} ${problem_num}</h3>`;
+          const diff_to_text = {0.5: "sub-IMO", 1: "IMO 1", 1.5: "IMO 1.5", 2: "IMO 2", 2.5: "IMO 2.5", 3: "IMO 3"};
+          const header_div = document.createElement("div");
+          header_div.classList.add("problem-header");
+          header_div.innerHTML += `<div 
+          ${(problem.starred) ? "class='starred problem-title'" : "class='problem-title'"}>
+            ${problem.contest} ${problem.year} ${problem_num}</div>`;
+          header_div.innerHTML += `<div class="problem-subject">
+            <small>Subject:</small> <b>${problem.subject}</b></div>`
+          header_div.innerHTML += `<div class="problem-difficulty">
+            <small>Difficulty:</small> <b>${diff_to_text[problem.difficulty]}</b></div>`
+          problem_div.append(header_div);
           //coauthors
           const coauthors = problem.coauthors ?? [];
           if(coauthors.length > 0){
@@ -229,10 +238,12 @@
       During the pandemic, I also run the 
       <a href="https://artofproblemsolving.com/community/c594864h2043263">Fake Mock USA(J)MO</a> on AoPS 
       and helped organize the Global Quarantine Mathematical Olympiad (GQMO) in 2020.
+      
+      <p>In addition, I also set <a href="https://codeforces.com/contest/1705">Codeforces Round 807 (Div. 2)</a>.</p>
 
       <p>Here are the problems that were accepted to the contest. Problems marked with ★ are my favorites.</p>
 
-      <p><b>Filter by:</b> 
+      <br><b>Filter by:</b> 
       <div class="tags-category", id="subject-tags">Subject: 
         <button class="tag-toggle" aria-pressed="false">Algebra</button>
         <button class="tag-toggle" aria-pressed="false">Combinatorics</button>
