@@ -52,16 +52,19 @@
             problem_num = "P" + problem_num;
           }
           //tltle
-          const diff_to_text = {0.5: "sub-IMO", 1: "IMO 1", 1.5: "IMO 1.5", 2: "IMO 2", 2.5: "IMO 2.5", 3: "IMO 3"};
+          const diff_to_text = {0.5: "sub&nbsp;IMO", 1: "IMO&nbsp;1", 1.5: "IMO&nbsp;1.5", 
+            2: "IMO&nbsp;2", 2.5: "IMO&nbsp;2.5", 3: "IMO&nbsp;3"};
           const header_div = document.createElement("div");
           header_div.classList.add("problem-header");
           header_div.innerHTML += `<div 
           ${(problem.starred) ? "class='starred problem-title'" : "class='problem-title'"}>
             ${problem.contest} ${problem.year} ${problem_num}</div>`;
           header_div.innerHTML += `<div class="problem-subject">
-            <small>Subject:</small> <b>${problem.subject}</b></div>`
+            <small>Subject</small> 
+            <b>${problem.subject}</b></div>`
           header_div.innerHTML += `<div class="problem-difficulty">
-            <small>Difficulty:</small> <b>${diff_to_text[problem.difficulty]}</b></div>`
+            <small>Difficulty</small>
+            <span><b>${diff_to_text[problem.difficulty]}</b></span></div>`
           problem_div.append(header_div);
           //coauthors
           const coauthors = problem.coauthors ?? [];
@@ -251,12 +254,12 @@
         <button class="tag-toggle" aria-pressed="false">Number Theory</button>
       </div>
       <div class="tags-category",  id="diff-tags">Difficulty: 
-        <button class="tag-toggle" aria-pressed="false" data-diff="0.5">sub IMO</button>
-        <button class="tag-toggle" aria-pressed="false" data-diff="1">IMO 1</button>
-        <button class="tag-toggle" aria-pressed="false" data-diff="1.5">IMO 1.5</button>
-        <button class="tag-toggle" aria-pressed="false" data-diff="2">IMO 2</button>
-        <button class="tag-toggle" aria-pressed="false" data-diff="2.5">IMO 2.5</button>
-        <button class="tag-toggle" aria-pressed="false" data-diff="3">IMO 3</button>
+        <button class="tag-toggle" aria-pressed="false" data-diff="0.5">sub&nbsp;IMO</button>
+        <button class="tag-toggle" aria-pressed="false" data-diff="1">IMO&nbsp;1</button>
+        <button class="tag-toggle" aria-pressed="false" data-diff="1.5">IMO&nbsp;1.5</button>
+        <button class="tag-toggle" aria-pressed="false" data-diff="2">IMO&nbsp;2</button>
+        <button class="tag-toggle" aria-pressed="false" data-diff="2.5">IMO&nbsp;2.5</button>
+        <button class="tag-toggle" aria-pressed="false" data-diff="3">IMO&nbsp;3</button>
       </div>
       <div class="tags-category", id="contest-tags">Contest: </div>
       <div class="tags-category", id="year-tags">Year: </div>

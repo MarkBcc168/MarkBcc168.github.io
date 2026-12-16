@@ -259,13 +259,18 @@ div.problem-title{
 }
 div.problem-subject{
     width: fit-content; 
-    align-content:center;
+    display:flex;
+    align-items:center;
+    flex-direction: column;
     padding: 0 4px;
 }
 div.problem-difficulty{
     width: fit-content; 
-    align-content:center;
+    display:flex;
+    align-items:center;
+    flex-direction: column;
     padding: 0 4px;
+    min-width: 0;
 }
 div.problem-box {
     background-color: #ffffff;
